@@ -51,11 +51,29 @@ export default function CallLogs() {
   /* ================= FETCH ================= */
 
   useEffect(() => {
-    fetch('/api/call-logs')
-      .then(res => res.json())
-      .then(data => setAllLogs(data))
-      .catch(err => console.error('Call logs fetch failed:', err));
-  }, []);
+    const loadCallLogs = async () => {
+      try {
+        const res = await fetch('/api/call-logs');
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data?.error || data?.message || 'Failed to load call logs');
+        }
+
+        setAllLogs(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error('Call logs fetch failed:', err);
+        setAllLogs([]);
+        toast({
+          title: 'Unable to load call logs',
+          description: 'The database request failed. Please try again.',
+          variant: 'destructive',
+        });
+      }
+    };
+
+    loadCallLogs();
+  }, [toast]);
 
   /* ================= UNIQUE DROPDOWN VALUES ================= */
 

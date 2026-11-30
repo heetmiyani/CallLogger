@@ -5,13 +5,20 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
-  // 🔹 Load logged-in user from localStorage on refresh
+  // Load logged-in user from localStorage on refresh
   useEffect(() => {
-    const storedUser = localStorage.getItem("calllogger_user");
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
+    try {
+      const storedUser = localStorage.getItem("calllogger_user");
+      if (storedUser) {
+        setUser(JSON.parse(storedUser));
+      }
+    } catch (error) {
+      console.error("Failed to restore login:", error);
+      localStorage.removeItem("calllogger_user");
+    } finally {
+      setIsLoading(false);
     }
   }, []);
 
