@@ -158,6 +158,12 @@ export default async function handler(req, res) {
 
     return res.status(500).json({
       error: 'Internal server error',
+      details: error?.message || 'Unknown database error',
+      databaseEnvironment: {
+        hasPrismaDatabaseUrl: Boolean(process.env.PRISMA_DATABASE_URL),
+        hasPostgresPrismaUrl: Boolean(process.env.POSTGRES_PRISMA_URL),
+        hasDatabaseUrl: Boolean(process.env.DATABASE_URL),
+      },
     })
   }
 }

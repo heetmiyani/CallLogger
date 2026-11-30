@@ -38,7 +38,7 @@ export default function CallLogs() {
 
   const [filter, setFilter] = useState<
     'today' | '7days' | '30days' | 'month' | 'overall' | 'custom'
-  >('today');
+  >('overall');
 
   const [customStart, setCustomStart] = useState('');
   const [customEnd, setCustomEnd] = useState('');
@@ -57,7 +57,7 @@ export default function CallLogs() {
         const data = await res.json();
 
         if (!res.ok) {
-          throw new Error(data?.error || data?.message || 'Failed to load call logs');
+          throw new Error(data?.details || data?.error || data?.message || 'Failed to load call logs');
         }
 
         setAllLogs(Array.isArray(data) ? data : []);
@@ -213,7 +213,7 @@ export default function CallLogs() {
     setInterestFilter('all');
     setStaffFilter('all');
 
-    setFilter('today');
+    setFilter('overall');
     setCustomStart('');
     setCustomEnd('');
   };
