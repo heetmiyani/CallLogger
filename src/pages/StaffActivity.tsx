@@ -36,7 +36,7 @@ export default function StaffActivity() {
 
   const { callLogs = [] } = useData()
   const [staffMembers, setStaffMembers] = useState<User[]>([])
-  const [filter, setFilter] = useState('overall')
+  const [filter, setFilter] = useState('today')
 
   /* =========================
      LOAD STAFF

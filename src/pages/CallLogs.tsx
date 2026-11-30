@@ -38,7 +38,7 @@ export default function CallLogs() {
 
   const [filter, setFilter] = useState<
     'today' | '7days' | '30days' | 'month' | 'overall' | 'custom'
-  >('overall');
+  >('today');
 
   const [customStart, setCustomStart] = useState('');
   const [customEnd, setCustomEnd] = useState('');
@@ -213,7 +213,7 @@ export default function CallLogs() {
     setInterestFilter('all');
     setStaffFilter('all');
 
-    setFilter('overall');
+    setFilter('today');
     setCustomStart('');
     setCustomEnd('');
   };
