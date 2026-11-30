@@ -40,9 +40,32 @@ export default async function handler(req, res) {
 
       const logs = await prisma.callLog.findMany({
         where: whereClause,
-        include: {
-          client: true,
-          staff: true,
+        select: {
+          id: true,
+          clientId: true,
+          staffId: true,
+          callRegarding: true,
+          status: true,
+          interestStatus: true,
+          reminderDays: true,
+          response: true,
+          dateTime: true,
+          client: {
+            select: {
+              id: true,
+              clientCode: true,
+              clientName: true,
+              phoneNumber: true,
+            },
+          },
+          staff: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              role: true,
+            },
+          },
         },
         orderBy: {
           dateTime: 'desc',
