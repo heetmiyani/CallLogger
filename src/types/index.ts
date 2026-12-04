@@ -26,6 +26,7 @@ export interface Client {
 
 export type CallCategory =
   | 'Trading'
+  | 'Global Market'
   | 'Mutual Funds'
   | 'IPO'
   | 'MTF'

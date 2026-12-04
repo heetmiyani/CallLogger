@@ -180,6 +180,7 @@ export default function CallLogModal({
                 <SelectItem value="DP Dues">DP Dues</SelectItem>
                 <SelectItem value="SLBM">SLBM</SelectItem>
                 <SelectItem value="Back office">Back office</SelectItem>
+                <SelectItem value="Global Market">Global Market</SelectItem>
               </SelectContent>
             </Select>
           </div>
