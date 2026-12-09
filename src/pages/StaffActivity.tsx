@@ -106,11 +106,11 @@ export default function StaffActivity() {
     ).length
 
     const mutualFunds = staffLogs.filter(
-      log => log.callRegarding === 'Mutual Funds'
+      log => log.callRegarding.split(',').map(value => value.trim()).includes('Mutual Funds')
     ).length
 
     const trading = staffLogs.filter(
-      log => log.callRegarding === 'Trading'
+      log => log.callRegarding.split(',').map(value => value.trim()).includes('Trading')
     ).length
 
     return {
@@ -150,13 +150,16 @@ export default function StaffActivity() {
   const categoryMap:any = {}
 
   filteredLogs.forEach(log=>{
-    const cat = log.callRegarding || 'Other'
+    const categories = log.callRegarding
+      ? log.callRegarding.split(',').map(value => value.trim()).filter(Boolean)
+      : ['Other']
 
-    if(!categoryMap[cat]){
-      categoryMap[cat]=0
-    }
-
-    categoryMap[cat]++
+    categories.forEach(cat => {
+      if(!categoryMap[cat]){
+        categoryMap[cat]=0
+      }
+      categoryMap[cat]++
+    })
   })
 
   const categoryStats = Object.keys(categoryMap).map(key=>({

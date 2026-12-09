@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Client, CallLog } from '@/types';
 import { useAuth } from '@/contexts/AuthContext';
 import { useData } from '@/contexts/DataContext'; // ✅ IMPORTANT
@@ -35,8 +36,10 @@ export default function CallLogModal({
   onClose,
   previousLog,
 }: CallLogModalProps) {
-  const [callRegarding, setCallRegarding] = useState<string>(
-    previousLog?.callRegarding || ''
+  const [callRegarding, setCallRegarding] = useState<string[]>(
+    previousLog?.callRegarding
+      ? previousLog.callRegarding.split(',').map(value => value.trim()).filter(Boolean)
+      : []
   );
   const [status, setStatus] = useState<string>(
     previousLog?.status || ''
@@ -61,7 +64,11 @@ export default function CallLogModal({
 
   useEffect(() => {
     if (previousLog) {
-      setCallRegarding(previousLog.callRegarding);
+      setCallRegarding(
+        previousLog.callRegarding
+          ? previousLog.callRegarding.split(',').map(value => value.trim()).filter(Boolean)
+          : []
+      );
       setStatus(previousLog.status);
       setInterestStatus(previousLog.interestStatus);
       setReminderDays(
@@ -69,7 +76,7 @@ export default function CallLogModal({
       );
       setResponse(previousLog.response || '');
     } else {
-      setCallRegarding('');
+      setCallRegarding([]);
       setStatus('');
       setInterestStatus('');
       setReminderDays(undefined);
@@ -80,7 +87,7 @@ export default function CallLogModal({
   if (!client || !user) return null;
 
   const handleSubmit = async () => {
-    if (!callRegarding || !status) {
+    if (!callRegarding.length || !status) {
       toast({
         title: 'Error',
         description: 'Please fill required fields',
@@ -96,7 +103,7 @@ export default function CallLogModal({
       await addCallLog({
         clientId: client.id,
         staffId: user.id,
-        callRegarding,
+        callRegarding: callRegarding.join(', '),
         status,
         interestStatus:
           status === 'Answered'
@@ -167,22 +174,35 @@ export default function CallLogModal({
           {/* Call Regarding */}
           <div className="space-y-2">
             <Label>Call Regarding *</Label>
-            <Select onValueChange={setCallRegarding}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select category" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Trading">Trading</SelectItem>
-                <SelectItem value="Mutual Funds">Mutual Funds</SelectItem>
-                <SelectItem value="IPO">IPO</SelectItem>
-                <SelectItem value="MTF">MTF</SelectItem>
-                <SelectItem value="FNO">FNO</SelectItem>
-                <SelectItem value="DP Dues">DP Dues</SelectItem>
-                <SelectItem value="SLBM">SLBM</SelectItem>
-                <SelectItem value="Back office">Back office</SelectItem>
-                <SelectItem value="Global Market">Global Market</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                'Trading',
+                'Mutual Funds',
+                'IPO',
+                'MTF',
+                'FNO',
+                'DP Dues',
+                'SLBM',
+                'Back office',
+                'Global Market',
+              ].map((item) => (
+                <div key={item} className="flex items-center">
+                  <Checkbox
+                    checked={callRegarding.includes(item)}
+                    onCheckedChange={(checked) => {
+                      if (checked) {
+                        setCallRegarding((prev) => [...prev, item]);
+                      } else {
+                        setCallRegarding((prev) =>
+                          prev.filter((value) => value !== item)
+                        );
+                      }
+                    }}
+                  />
+                  <Label className="ml-2">{item}</Label>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Status */}

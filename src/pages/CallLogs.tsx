@@ -78,7 +78,13 @@ export default function CallLogs() {
   /* ================= UNIQUE DROPDOWN VALUES ================= */
 
   const categories = Array.from(
-    new Set(allLogs.map(log => log.callRegarding))
+    new Set(
+      allLogs.flatMap(log =>
+        log.callRegarding
+          ? log.callRegarding.split(',').map(value => value.trim()).filter(Boolean)
+          : []
+      )
+    )
   );
 
   const statuses = Array.from(
@@ -161,7 +167,10 @@ export default function CallLogs() {
 
     if (categoryFilter !== 'all') {
       filtered = filtered.filter(
-        log => log.callRegarding === categoryFilter
+        log => log.callRegarding
+          .split(',')
+          .map(value => value.trim())
+          .includes(categoryFilter)
       );
     }
 

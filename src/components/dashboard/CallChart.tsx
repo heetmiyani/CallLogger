@@ -20,12 +20,12 @@ export default function CallChart() {
   const categoryData = [
     { 
       name: 'Mutual Funds', 
-      value: callLogs.filter(log => log.callRegarding === 'Mutual Funds').length,
+      value: callLogs.filter(log => log.callRegarding.split(',').map(value => value.trim()).includes('Mutual Funds')).length,
       color: 'hsl(222, 47%, 20%)'
     },
     { 
       name: 'Trading', 
-      value: callLogs.filter(log => log.callRegarding === 'Trading').length,
+      value: callLogs.filter(log => log.callRegarding.split(',').map(value => value.trim()).includes('Trading')).length,
       color: 'hsl(187, 72%, 42%)'
     },
   ];
